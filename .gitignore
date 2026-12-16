@@ -1,0 +1,30 @@
+# Dependencies
+
+# Build output (Vite / Tailwind)
+dist/
+
+# Local config and secrets
+.env
+config.php
+
+# User uploads
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+
+# Editors
+.vscode/*
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.pdf
+*_old_*
