@@ -1,0 +1,78 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{alltt, fancyvrb, url}
+\usepackage[a4paper, margin=2.0cm]{geometry}  % narrower margins (default is much wider)
+\usepackage{graphicx}
+\usepackage{float}      % [H]: keeps every figure and table exactly where it is written
+\usepackage{xcolor}
+\usepackage{tabularx}   % tables with auto-width wrapping columns
+\usepackage{booktabs}   % clean horizontal rules in tables
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[italian]{cleveref}  % must be loaded after hyperref
+
+% Red placeholder for parts still to be written
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Includes a mockup image if the file exists, otherwise prints a framed placeholder
+\newcommand{\mockup}[2]{%
+  \IfFileExists{#1}%
+    {\includegraphics[width=#2]{#1}}%
+    {\fbox{\parbox[c][4cm][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{\centering\small Mockup mancante:\\\scriptsize\nolinkurl{#1}}}}%
+}
+
+\title{Tecnologie Web}
+\author{Domenico Valente\\Luca Pezzolesi\\Federico Quaranta}
+\date{Gennaio 2027}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Introduzione}
+\label{sec:introduzione}
+
+
+
+% ---------------------------------------------------------------------------
+\section{Processo di design}
+
+\subsection{Metodologia}
+
+\subsection{Analisi degli utenti}
+
+\subsection{Personas e scenarios}
+\subsubsection{Necessità e domande emerse dagli scenari}
+
+\subsection{Struttura del progetto}
+\subsubsection{Elenco delle schermate principali e più caratteristiche}
+\subsubsection{Ruoli e responsabilità del dettaglio contratti}
+
+\subsection{Progettazione}
+
+\subsubsection{Progettazione degli sketch}
+\subsubsection{Progettazione dei mockup iniziali}
+\paragraph{Versione mobile}\mbox{}\\
+\paragraph{Versione desktop}\mbox{}\\
+\subsubsection{Prototipo}
+
+\subsection{Focus group di controllo}
+
+\subsubsection{Organizzazione}
+\subsubsection{Traccia della discussione}
+\subsubsection{Risultati}
+
+\subsection{Revisione del design}
+
+\subsubsection{Mockup finali}
+
+
+\end{document}
