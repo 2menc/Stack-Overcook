@@ -1,22 +1,27 @@
 # Stack Overcook
-Piattaforma web stile blog dove gli studenti condividono ricette semplici di cucina e drink.
 
-Un **Visitatore** (non autenticato) può:
-- consultare l'elenco delle ricette e il dettaglio di ciascuna;
-- cercare le ricette per titolo o ingrediente e filtrarle per categoria;
-- effettuare il login a profili precaricati.
+A blog-style web platform where students can share simple food and drink recipes.
 
-Un utente che ha effettuato l'accesso, può:
-- Creare ricette, aggiungendo le seguenti informazioni:
-	- Nome;
-	- Descrizione;
-	- Parole chiave per la ricerca;
-	- Foto;
-	- Ingredienti e dosi;
-	- Procedimento a step.
-- Modificare ed eliminare le proprie ricette;
-- Salvare ricette tra i preferiti.
+## Features & User Roles
 
-**Gestore** (amministratore) può, in più:
-- eliminare ricette non appropriate;
-- eliminare e rinominare le parole chiave non appropriate.
+### Visitor (Unauthenticated)
+- Browse the full list of recipes and view detailed instructions for each one.
+- Search recipes by title or ingredient, and filter them by category.
+- Log in using preloaded demo accounts.
+
+### Registered User
+Includes all Visitor permissions, plus the ability to:
+- **Create recipes** by providing:
+  - Name
+  - Description
+  - Keywords
+  - Photo
+  - Ingredients and measurements
+  - Step-by-step instructions
+- **Edit and delete** their own recipes.
+- **Save recipes** to their favorites list.
+
+### Admin (Manager)
+Includes all Registered User permissions, plus moderation tools to:
+- **Delete** inappropriate recipes.
+- **Rename or delete** inappropriate keywords/tags.
