@@ -1,15 +1,15 @@
 <?php
 
-$config = require __DIR__ . '../config/config.php';
-
 class DatabaseUtils {
     private mysqli $db;
 
     public function __construct() {
+        $config = require __DIR__ . '/../config/config.php';
+
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);  // transforsm every sql error into php throwables
 
-        $dataBase = new mysqli('host', 'user', 'password', 'dbName');
-        $dataBase->set_charset('utf8mb4');
+        $db = new mysqli($config['host'], $config['user'], $config['password'], $config['dbName']);
+        $db->set_charset('utf8mb4');
     }
 
     /**
