@@ -1,0 +1,18 @@
+:root {
+    --primary: #2b2472;
+    --primary-dark: #1b164d;
+    --accent: #5c6bc0;
+    --soft: #eaedff;
+}
+
+.bg-primary { background-color: var(--primary); }
+.bg-primary-dark { background-color: var(--primary-dark); }
+.bg-soft { background-color: var(--soft); }
+
+.text-primary { color: var(--primary); }
+.text-primary-dark { color: var(--primary-dark); }
+.text-accent { color: var(--accent); }
+
+.border-accent { border-color: var(--accent); }
+
+.font-pixel { font-family: "Pixelify Sans", sans-serif;}
