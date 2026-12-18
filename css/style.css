@@ -1,0 +1,75 @@
+
+body {
+    background: white;
+    color: var(--color-brand-950);
+    font-family: var(--font-sans);
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+    background: var(--color-brand-900);
+    color: white;
+    font-family: var(--font-pixel);
+}
+
+@media (width >= 48rem) {
+    .topbar {
+        padding: 1rem 2rem;
+    }
+}
+
+.topbar-title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+@media (width >= 48rem) {
+    .topbar-title {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+}
+
+.login-btn {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-btn);
+    background: var(--color-brand-950);
+    color: white;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+.login-btn:active {
+    transform: scale(0.95);
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1rem;
+}
