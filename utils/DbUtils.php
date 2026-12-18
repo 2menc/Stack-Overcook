@@ -6,7 +6,8 @@ class DatabaseUtils {
     private mysqli $db;
 
     public function __construct() {
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);  // transforsm every sql error into php throwables
+
         $dataBase = new mysqli('host', 'user', 'password', 'dbName');
         $dataBase->set_charset('utf8mb4');
     }
@@ -60,6 +61,7 @@ class DatabaseUtils {
      * and restores everything
      *
      * @param $callback a callback function that contains the work to do
+     * @throws $Throwable sql exception if finishes with a rollback
      */
     public function transaction(callable $callback) {    // no (): passes the function
         $this->db->begin_transaction();
