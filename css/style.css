@@ -1,6 +1,6 @@
 
 body {
-    background: white;
+    background: var(--color-brand-25);
     color: var(--color-brand-950);
     font-family: var(--font-sans);
 }
@@ -21,8 +21,8 @@ body {
     gap: 1rem;
     padding: 0.875rem 1rem;
     background: var(--color-brand-900);
-    color: white;
-    font-family: var(--font-pixel);
+    color: var(--color-brand-100);
+    font-family: var(--font-jersey-20);
 }
 
 @media (width >= 48rem) {
@@ -32,16 +32,16 @@ body {
 }
 
 .topbar-title {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 2rem;
+    font-weight: 400;
     letter-spacing: 0.025em;
     text-transform: uppercase;
 }
 
 @media (width >= 48rem) {
     .topbar-title {
-        font-size: 1.5rem;
+        font-size: 2.25rem;
         line-height: 2rem;
     }
 }
@@ -50,7 +50,7 @@ body {
     padding: 0.5rem 1rem;
     border-radius: var(--radius-btn);
     background: var(--color-brand-950);
-    color: white;
+    color: var(--color-brand-100);
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 600;
