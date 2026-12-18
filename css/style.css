@@ -1,6 +1,6 @@
 
 body {
-    background: white;
+    background: var(--color-brand-25);
     color: var(--color-brand-950);
     font-family: var(--font-sans);
 }
@@ -21,7 +21,7 @@ body {
     gap: 1rem;
     padding: 0.875rem 1rem;
     background: var(--color-brand-900);
-    color: white;
+    color: var(--color-brand-100);
     font-family: var(--font-jersey-20);
 }
 
@@ -50,7 +50,7 @@ body {
     padding: 0.5rem 1rem;
     border-radius: var(--radius-btn);
     background: var(--color-brand-950);
-    color: white;
+    color: var(--color-brand-100);
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 600;
