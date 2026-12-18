@@ -2,7 +2,7 @@
 
 $config = require __DIR__ . '../config/config.php';
 
-class Database {
+class DatabaseUtils {
     private mysqli $db;
 
     public function __construct() {
@@ -15,33 +15,43 @@ class Database {
      * performs a SELECT query and returns all corresponding rows as an
      * array, an empty array otherwise
      */
-    public function fetchAll($sql, $params = []) {
+    public function fetchAll(string $sql, array $params = []): array {
+        $preparedStatement = $this->db->prepare($sql);
+        $preparedStatement->execute($params);   // automatically binds all params
 
+        return $preparedStatement->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
     /**
      * performs a SELECT qyuery and returns a single row, null otherwise
      */
-    public function fetchOne($sql, $params = []) {
+    public function fetchOne(string $sql, array $params = []): ?array { // array or null
+        $preparedStatement = $this->db->prepare($sql);
+        $preparedStatement->execute($params);   // automatically binds all params
 
+        return $preparedStatement->get_result()->fetch_assoc();
     }
 
     /**
      * performs a query that modifies already existing data (UPDATE or DELETE)
      * and returns the number of rows changed, or 0 if the row does not exist
      */
-    public function execute($sql, $params) {
+    public function execute(string $sql, array $params = []): int {
+        $preparedStatement = $this->db->prepare($sql);
+        $preparedStatement->execute($params);   // automatically binds all params
 
+        return $preparedStatement->affected_rows;
     }
 
     /**
-     * performs an INSERT and
-     *
-     * @return the id that MySQL assigned to
+     * performs an INSERT and returns the id that MySQL assigned to
      * the new row
      */
-    public function insert($sql, $params) {
+    public function insert(string $sql, array $params = []): int {
+        $preparedStatement = $this->db->prepare($sql);
+        $preparedStatement->execute($params);   // automatically binds all params
 
+        return $preparedStatement->insert_id;
     }
 
     /**
@@ -51,7 +61,16 @@ class Database {
      *
      * @param $callback a callback function that contains the work to do
      */
-    public function transaction($callback) {
+    public function transaction(callable $callback) {    // no (): passes the function
+        $this->db->begin_transaction();
+        try {
+            $result = $callback();  // (): calls the callback function
 
+            $this->db->commit();
+            return $result;
+        } catch(Throwable $e) {
+            $this->db->rollback();
+            throw $e;
+        }
     }
 }
