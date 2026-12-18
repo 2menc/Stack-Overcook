@@ -4,7 +4,7 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 session_start();
-require_once __DIR__ . '/../helpers/ResponseHelper.php';
+require_once __DIR__ . '/../utils/ResponseHelper.php';
 require_once __DIR__ . '/../repositories/RecipeRepository.php';
 require_once __DIR__ . '/../controllers/RecipeController.php';
 require_once __DIR__ . '/../repositories/CategoryRepository.php';
@@ -14,10 +14,13 @@ require_once __DIR__ . '/../controllers/UserController.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../repositories/KeywordRepository.php';
 require_once __DIR__ . '/../controllers/KeywordController.php';
+require_once __DIR__ . '/../utils/DatabaseUtils.php';
+
+
 //import the repositories and controllers
 
 try {
-    //import the db
+    $db = new DatabaseUtils();
     $method = $_SERVER['REQUEST_METHOD'];
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
@@ -102,28 +105,29 @@ try {
 
         $controller = new UserController(new UserRepository($db));
 
-        $id = null;
+        $email = null;
         $action = null;
 
         if ($resource !== 'users') {
 
-            if (!ctype_digit($matches[1]) || (int)$matches[1] < 1) {
-                ResponseHelper::error('ID utente non valido', 400);
+            $email = urldecode($matches[1]);
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                ResponseHelper::error('Email utente non valida', 400);
                 exit;
             }
 
-            $id = (int)$matches[1];
             $action = $matches[2] ?? null;
         }
 
-        if ($id === null) {
-            ResponseHelper::error('ID utente richiesto', 400);
+        if ($email === null) {
+            ResponseHelper::error('Email utente richiesta', 400);
             exit;
         }
 
         if ($action === null) {
             if ($method === 'GET') {
-                $controller->show($id);
+                $controller->show($email);
             } else {
                 header('Allow: GET');
                 ResponseHelper::error('Metodo non consentito', 405);
@@ -131,7 +135,7 @@ try {
         }
         elseif ($action === 'favourites') {
             if ($method === 'GET') {
-                $controller->favourites($id);
+                $controller->favourites($email);
             } else {
                 header('Allow: GET');
                 ResponseHelper::error('Metodo non consentito', 405);
@@ -139,7 +143,7 @@ try {
         }
         elseif ($action === 'made') {
             if ($method === 'GET') {
-                $controller->made($id);
+                $controller->made($email);
             } else {
                 header('Allow: GET');
                 ResponseHelper::error('Metodo non consentito', 405);
@@ -147,7 +151,7 @@ try {
         }
         elseif ($action === 'saved') {
             if ($method === 'GET') {
-                $controller->saved($id);
+                $controller->saved($email);
             } else {
                 header('Allow: GET');
                 ResponseHelper::error('Metodo non consentito', 405);
@@ -190,7 +194,7 @@ try {
 
         exit;
     }
-    
+
     ResponseHelper::error('Endpoint non trovato', 404);
 } catch (mysqli_sql_exception $e) {
     if (in_array($e->getCode(), array(1452, 1062), true)) {
