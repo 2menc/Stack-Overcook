@@ -18,15 +18,6 @@ class DatabaseHelper {
             [$email, $password]);
     }
 
-    /** All recipes, for the home page. */
-    public function recipes(): array {
-        return $this->db->fetchAll(
-            "SELECT R.recipeId, R.name, R.image, R.categoryName, U.username
-            FROM Recipes R
-            JOIN Users U ON R.authorEmail = U.email
-            ORDER BY R.name");
-    }
-
     /** Full recipe (ingredients, steps, tags), null if it does not exist. */
     public function recipe(int $id): ?array {
         $recipe = $this->db->fetchOne(
