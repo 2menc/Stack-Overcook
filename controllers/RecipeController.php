@@ -1,5 +1,9 @@
 <?php
-require __DIR__ . '/utils/ResponseHelper.php'
+require __DIR__ . '/utils/ResponseHelper.php';
+
+/**
+ * Handles HTTP requests related to recipes.
+ */
 class RecipeController {
     private $repository;
 
@@ -7,15 +11,27 @@ class RecipeController {
         $this->repository = $repository;
     }
 
-    public function index() {
-        ResponseHelper::json($this->repository->getAll());
+    /**
+     * Returns all recipes as JSON, optionally limited by the
+     * 'limit' parameter.
+     */
+    public function index(): void {
+        $limit = isset($_GET['limit']) ? $_GET['limit'] : null;
+
+        if ($limit !== null && (!ctype_digit($limit) || $limit < 1)) {
+            ResponseHelper::error('Limite non valido', 400);
+            return;
+        }
+
+        ResponseHelper::json($this->repository->getAll($limit));
     }
 
-    public function limitedIndex(int $n) {
-        ResponseHelper::json($this->repository->getAll($n));
-    }
+    /**
+     * Returns as JSON the recipe corresponding to the @param $id
+     * Responds with HTTP 404 if the recipe does not exist.
+     */
 
-    public function show(int $id) {
+    public function show(int $id): void {
         $article = $this->repository->getById($id);
 
         if($article === null) {
