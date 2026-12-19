@@ -3,9 +3,7 @@ export const RecipesList = {
     
     methods: {
         get(id) {
-            for(r in recipes) {
-                if(r.id === id) return r;
-            }
+            return this.recipes.find(recipe => recipe.id === id);
         }
     },
 
@@ -15,10 +13,10 @@ export const RecipesList = {
     template:
     `
     <div class="recipes-list">
-        <article v-for="recipe in recipes" : key="recipe.id">
+        <article v-for="recipe in recipes" :key="recipe.id">
             <img :src="recipe.image" alt="">
-            <h3>({ recipe.name })</h3>
-            <p>({ recipe.categoryName }) · ({ recipe.creator })</p>
+            <h3>{{ recipe.name }}</h3>
+            <p>{{ recipe.categoryName }} · {{ recipe.creator }}</p>
         </article>    
     </div>
     `

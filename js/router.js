@@ -1,4 +1,4 @@
-import { Home } from "./views/Home";
+import { Home } from "./views/Home.js";
 
 const { createRouter, createWebHashHistory } = VueRouter;
 export const router = createRouter({
