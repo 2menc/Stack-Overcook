@@ -1,4 +1,7 @@
-export const App = {
+import { router } from "./router"
+//*import { Sidebar } from "components/Sidebar.js"
+
+export const App = Vue.createApp({
     components: { Sidebar, Navbar, Footer },
 
     template:
@@ -14,4 +17,7 @@ export const App = {
 
     <Footer />
     `
-}
+});
+
+App.use(router);
+App.mount('#app');
