@@ -28,7 +28,7 @@ export const Home = {
             console.error(e);
             this.error = "Cannot load recipes data";
         } finally {
-            this.loading = true;
+            this.loading = false;
         }
     },
 
