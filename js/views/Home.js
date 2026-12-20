@@ -27,6 +27,16 @@ export const Home = {
     ` 
     <h2 class="title">Ricette rilevanti</h2>
 
+    <!-- DESKTOP side bar -->
+    <aside class="hiddem lg:block w-56 shrink-0">
+        <sidebar/>
+    </aside>
+
+    <!-- MOBILE "side bar" (category button) -->
+
+
+    <!-- GRID SECTION -->
+    
     <!-- skeleton loading cards -->
     <div 
         v-if="loading" 
