@@ -12,8 +12,10 @@ export const SkeletonCard = {
         <div class="h-[35%] flex flex-col justify-center
                     gap-2 px-3 bg-neutral-300">
 
+            <!-- recipe name -->
             <div class="h-4 w-4/5 rounded bg-neutral-400"></div>
 
+            <!-- category and creator -->
             <div class="h-3 w-3/5 rounded bg-neutral-400"></div>
         </div>
 
