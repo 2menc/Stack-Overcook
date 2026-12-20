@@ -17,17 +17,12 @@ export const CardGrid = {
 
     template:
     `
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3
-                gap-x-4 gap-y-2.5 mt-2"
-         :aria-busy="loading">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4" :aria-busy="loading">
 
         <template v-if="loading">
             <skeleton-card
-                v-for="n in 12"
+                v-for="n in 9"
                 :key="n"
-                :class="{
-                    'hidden md:block': n > 8 && n <= 9,
-                    'hidden lg:block': n > 9
                 }"
             />
         </template>
