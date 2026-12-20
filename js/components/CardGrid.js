@@ -17,7 +17,7 @@ export const CardGrid = {
 
     template:
     `
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3
                 gap-x-4 gap-y-2.5 mt-2"
          :aria-busy="loading">
 
