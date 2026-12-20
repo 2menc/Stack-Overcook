@@ -1,20 +1,29 @@
-import { RecipesList } from "../components/RecipesList.js";
-import { SkeletonCard } from "../components/SkeletonCard.js";
+import { CardGrid } from "../components/CardGrid.js";
+import { Sidebar } from "../components/Sidebar.js";
 
 export const Home = {
-    components: { RecipesList, SkeletonCard, /*Sidebar*/ },
+    components: { CardGrid, Sidebar },
 
     data() {
         return {
             recipes: [],
+            categories: [],
             loading: true,
-            error: null,
+            error: null
         };
+    },
+
+    methods: {
+        filterByCategory(category) {
+            console.log("Selected category:", category)
+            // TODO
+        }
     },
 
     async mounted(){
         try {
-            this.recipes = await getRecipes();
+            //this.recipes = await getRecipes();
+            // TODO uncomment when implemented
         } catch(e) {
             console.error(e);
             this.error = "Cannot load recipes data";
@@ -23,41 +32,51 @@ export const Home = {
         }
     },
 
-    template: 
-    ` 
-    <h2 class="title">Ricette rilevanti</h2>
+template: `
+    <div class="flex items-stretch gap-6">
 
-    <!-- DESKTOP side bar -->
-    <aside class="hiddem lg:block w-56 shrink-0">
-        <sidebar/>
-    </aside>
+        <!-- Desktop sidebar -->
+        <aside class="hidden lg:block w-56 shrink-0 bg-brand-900 text-brand-100 rounded-card p-4">
+            <sidebar
+                :categories="categories"
+                @select-category="filterByCategory"
+            />
+        </aside>
 
-    <!-- MOBILE "side bar" (category button) -->
+        <!-- Main content -->
+        <section class="flex-1 min-w-0">
 
+            <h2 class="title mb-4 text-brand-900">
+                Ricette rilevanti
+            </h2>
 
-    <!-- GRID SECTION -->
-    
-    <!-- skeleton loading cards -->
-    <div 
-        v-if="loading" 
-        class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2.5 mt-2">
+            <!-- Mobile category button -->
+            <button
+                type="button"
+                class="lg:hidden mb-4 px-4 py-2 rounded-full
+                       bg-brand-100 text-brand-900 font-semibold"
+            >
+                Categorie
+            </button>
 
-        <skeleton-card 
-            v-if="loading" 
-            
-            v-for="n in 12" 
-            :key="n"
-            
-            :class="{
-                'hidden md:block': n>8 && n<=9,
-                'hidden lg:block': n>9
-            }"
-        />
+            <!-- Recipes -->
+            <p v-if="error" class="error">
+                Errore nel caricamento delle ricette.
+            </p>
+
+            <p v-else-if="!loading && !recipes.length"
+               class="current-state">
+                Nessuna ricetta disponibile.
+            </p>
+
+            <card-grid
+                v-else
+                :recipes="recipes"
+                :loading="loading"
+            />
+
+        </section>
+
     </div>
-
-    <p v-else-if="error" class="error">Errore nel caricamento delle ricette.</p>
-    <p v-else-if="!recipes.length" class="current-state">Nessuna ricetta disponibile.</p>
-    
-    <recipes-list v-else :recipes="recipes"></recipes-list>
-    `
+`
 }

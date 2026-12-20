@@ -52,7 +52,6 @@ body {
     font-weight: 200;
 
     font-family: var(--font-jersey-20);
-    color: var(--color-brand-900)
 }
 @media (width >= 48rem) {
     .title {
