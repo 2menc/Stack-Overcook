@@ -7,13 +7,14 @@ export const Home = {
         return {
             recipes: [],
             loading: true,
-            error: null
+            error: null,
+            limit: 6
         };
     },
 
     async mounted(){
         try {
-            this.recipes = await getRecipes();
+            this.recipes = await getRecipes(this.limit);
         } catch(e) {
             console.error(e);
             this.error = "Cannot load recipes data";
