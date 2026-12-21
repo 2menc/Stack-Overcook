@@ -24,6 +24,15 @@ export function adaptRecipe(r) {
     };
 }
 
+export function adaptRecipeDetails(r) {
+    return {
+        ...adaptRecipe(r),
+        ingredients: r.ingredients,
+        steps: r.steps,
+        tags: r.tags
+    };
+}
+
 export async function getRecipes() {
     return (await apiRequest('recipes')).map(adaptRecipe);
 }
@@ -40,12 +49,14 @@ export async function recipesByCategory(category) {
 
 export async function getRecipe(id) {
     try {
-        return adaptRecipe(await apiRequest('recipes/' + id));
+        return adaptRecipeDetails(await apiRequest('recipes/' + id));
     } catch (e) {
         if (e.status === 404) return null;
         throw e;
     }
 }
+
+
 // TODO
 /*
     getRecipes()
