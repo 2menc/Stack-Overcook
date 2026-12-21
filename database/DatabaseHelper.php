@@ -18,50 +18,6 @@ class DatabaseHelper {
             [$email, $password]);
     }
 
-    /** All recipes, for the home page. */
-    public function recipes(): array {
-        return $this->db->fetchAll(
-            "SELECT R.recipeId, R.name, R.image, R.categoryName, U.username
-            FROM Recipes R
-            JOIN Users U ON R.authorEmail = U.email
-            ORDER BY R.name");
-    }
-
-    /** Full recipe (ingredients, steps, tags), null if it does not exist. */
-    public function recipe(int $id): ?array {
-        $recipe = $this->db->fetchOne(
-            "SELECT R.*, U.username
-            FROM Recipes R
-            JOIN Users U ON R.authorEmail = U.email
-            WHERE R.recipeId = ?",
-            [$id]);
-
-        if ($recipe === null) {
-            return null;
-        }
-
-        $recipe['ingredients'] = $this->db->fetchAll(
-            "SELECT name, quantity, unit
-            FROM Compositions
-            WHERE recipeId = ?",
-            [$id]);
-
-        $recipe['steps'] = $this->db->fetchAll(
-            "SELECT number, description
-            FROM Steps
-            WHERE recipeId = ?
-            ORDER BY number",
-            [$id]);
-
-        $recipe['tags'] = array_column($this->db->fetchAll(
-            "SELECT keyword
-            FROM Identifications
-            WHERE recipeId = ?",
-            [$id]), 'keyword');
-
-        return $recipe;
-    }
-
     /** Search by title or ingredient; null category = all categories. */
     public function search(string $text, ?string $category = null): array {
         return $this->db->fetchAll(
