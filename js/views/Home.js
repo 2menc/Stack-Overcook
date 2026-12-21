@@ -22,8 +22,7 @@ export const Home = {
 
     async mounted(){
         try {
-            //this.recipes = await getRecipes();
-            // TODO uncomment when implemented
+            this.recipes = await getRecipes();
         } catch(e) {
             console.error(e);
             this.error = "Cannot load recipes data";

@@ -13,6 +13,39 @@ export async function apiRequest(path, options = {}) {
 export function jsonOptions(method, data) {
     return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
 }
+
+export function adaptRecipe(r) {
+    return {
+        id: Number(r.recipeId),
+        name: r.name,
+        image: './img/' + encodeURIComponent(r.image),
+        categoryName: r.categoryName,
+        creator: r.username
+    };
+}
+
+export async function getRecipes() {
+    return (await apiRequest('recipes')).map(adaptRecipe);
+}
+
+export async function getLatestRecipes(n = 2) {
+    return (await getRecipes()).slice(0, n);
+}
+
+export async function recipesByCategory(category) {
+    return (await getRecipes()).filter(
+        r => r.categoryName?.toLowerCase() === category.toLowerCase()
+    );
+}
+
+export async function getRecipe(id) {
+    try {
+        return adaptRecipe(await apiRequest('recipes/' + id));
+    } catch (e) {
+        if (e.status === 404) return null;
+        throw e;
+    }
+}
 // TODO
 /*
     getRecipes()
