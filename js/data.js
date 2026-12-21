@@ -33,12 +33,9 @@ export function adaptRecipeDetails(r) {
     };
 }
 
-export async function getRecipes() {
-    return (await apiRequest('recipes')).map(adaptRecipe);
-}
-
-export async function getLatestRecipes(n = 2) {
-    return (await getRecipes()).slice(0, n);
+export async function getRecipes(n = null) {
+    const path = n !== null ? 'recipes?limit=' + n : 'recipes';
+    return (await apiRequest(path)).map(adaptRecipe);
 }
 
 export async function recipesByCategory(category) {
