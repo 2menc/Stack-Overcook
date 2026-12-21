@@ -9,6 +9,10 @@ export async function apiRequest(path, options = {}) {
     }
     return data;
 }
+
+export function jsonOptions(method, data) {
+    return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
+}
 // TODO
 /*
     getRecipes()
