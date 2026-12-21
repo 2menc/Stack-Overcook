@@ -1,10 +1,10 @@
 <?php
 
-require __DIR__ . '/utils/DbUtils.php';
+require_once __DIR__ . '/../utils/DbUtils.php';
 
 class RecipeRepository {
     private DatabaseUtils $db;
-    
+
     public function __construct($db) {
         $this->db = $db;
     }
@@ -13,7 +13,7 @@ class RecipeRepository {
      * gets @param $limit recipes
      */
     public function getAll(?int $limit = null): array {
-        $preparedStatement = 
+        $preparedStatement =
             "SELECT R.recipeId, R.name, R.image, R.categoryName, U.username
             FROM Recipes R
             JOIN Users U ON R.authorEmail = U.email
@@ -32,13 +32,13 @@ class RecipeRepository {
      * gets the recipe with the given @param $id
      */
     public function getById(int $id): ?array {
-        $recipe = $this->db->fetchOne( 
+        $recipe = $this->db->fetchOne(
             "SELECT R.*, U.username
             FROM Recipes R
             JOIN Users U ON R.authorEmail = U.email
-            WHERE R.recipeId = ?", 
+            WHERE R.recipeId = ?",
             [$id]);
-        
+
         if(recipe === null) return null;
 
         $recipe['ingredients'] = $this->db->fetchAll(

@@ -16,7 +16,7 @@ require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../repositories/KeywordRepository.php';
 require_once __DIR__ . '/../controllers/KeywordController.php';
 */
-require_once __DIR__ . '/../utils/DatabaseUtils.php';
+require_once __DIR__ . '/../utils/DbUtils.php';
 
 
 //import the repositories and controllers
@@ -25,12 +25,30 @@ try {
     $db = new DatabaseUtils();
     $method = $_SERVER['REQUEST_METHOD'];
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-    if (strpos($path, $base) !== 0) {
+
+    $base = str_replace(
+        '\\',
+        '/',
+        dirname($_SERVER['SCRIPT_NAME'])
+    );
+
+    $base = rtrim($base, '/');
+
+    if ($base === '.') {
+        $base = '';
+    }
+
+    if (
+        $base !== '' &&
+        strncasecmp($path, $base . '/', strlen($base) + 1) !== 0 &&
+        strcasecmp($path, $base) !== 0
+    ) {
         ResponseHelper::error('Percorso non valido', 404);
         exit;
     }
+
     $resource = trim(substr($path, strlen($base)), '/');
+
     if ($resource === 'index.php') {
         $resource = '';
     }

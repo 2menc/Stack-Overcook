@@ -8,8 +8,8 @@ class DatabaseUtils {
 
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);  // transforsm every sql error into php throwables
 
-        $db = new mysqli($config['host'], $config['user'], $config['password'], $config['dbName']);
-        $db->set_charset('utf8mb4');
+        $this->db = new mysqli($config['host'], $config['user'], $config['password'], $config['dbName']);
+        $this->db->set_charset('utf8mb4');
     }
 
     /**

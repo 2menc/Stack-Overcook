@@ -1,5 +1,6 @@
 import { CardGrid } from "../components/CardGrid.js";
 import { Sidebar } from "../components/Sidebar.js";
+import { getRecipes } from "../data.js"
 
 export const Home = {
     components: { CardGrid, Sidebar },
