@@ -7,14 +7,13 @@ export const Card = {
 
     template:
     `
-    <article class="w-full aspect-[173/200] overflow-hidden rounded-card">
+    <article class="w-full aspect-[173/200] md:aspect-[7/6] overflow-hidden rounded-card">
 
         <img :src="recipe.image"
              :alt="recipe.name"
-             class="w-full h-[65%] object-cover">
+             class="w-full h-2/3 object-cover">
 
-        <div class="h-[35%] flex flex-col justify-center
-                    gap-2 px-3 bg-white">
+        <div class="h-1/3 flex flex-col justify-center px-3 bg-brand-0'' text-brand-100">
 
             <h3 class="font-semibold truncate">
                 {{ recipe.name }}

@@ -52,7 +52,6 @@ body {
     font-weight: 200;
 
     font-family: var(--font-jersey-20);
-    color: var(--color-brand-900)
 }
 @media (width >= 48rem) {
     .title {
@@ -110,12 +109,3 @@ body {
 .login-btn:active {
     transform: scale(0.95);
 }
-
-.main-content {
-    flex: 1;
-    width: 100%;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding: 1rem;
-}
-
