@@ -56,9 +56,6 @@ export async function getRecipe(id) {
     }
 }
 
-
-// TODO
-/*
-    getRecipes()
-    getCategories()
-*/
+export async function getCategories() {
+    return await apiRequest('categories');
+}
