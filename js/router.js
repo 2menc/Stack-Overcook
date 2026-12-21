@@ -1,9 +1,10 @@
+import { Home } from "./views/Home.js";
 
 const { createRouter, createWebHashHistory } = VueRouter;
 export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: "/", component: ""/*to replace with the right vue component*/ },
+    { path: "/", component: Home },
   ]
 
 })
