@@ -1,4 +1,4 @@
-import { apiRequest, jsonOprions } from "./data.js";
+import { apiRequest, jsonOptions } from "./data.js";
 
 const STORAGE_KEY = 'stack_overcook_user';
 
