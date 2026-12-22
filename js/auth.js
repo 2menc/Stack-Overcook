@@ -33,7 +33,7 @@ export const auth = Vue.reactive({
  * updates the reactivbve auth state and returns the user data.
  */
 export async function login(email, password) {
-  const user = await apiRequest('login', jsonOprions('POST', { email, password }));
+  const user = await apiRequest('login', jsonOptions('POST', { email, password }));
   auth.user = user;
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   return user;
