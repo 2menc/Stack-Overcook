@@ -13,7 +13,7 @@ export const Card = {
              :alt="recipe.name"
              class="w-full h-2/3 object-cover">
 
-        <div class="h-1/3 flex flex-col justify-center px-3 bg-brand-0'' text-brand-100">
+        <div class="h-1/3 flex flex-col justify-center bg-brand-900 px-3 text-brand-100">
 
             <h3 class="font-semibold truncate">
                 {{ recipe.name }}
