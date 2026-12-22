@@ -17,7 +17,6 @@ export const Home = {
     methods: {
         filterByCategory(category) {
             console.log("Selected category:", category)
-            // TODO
         }
     },
 
