@@ -22,7 +22,7 @@ class AuthController{
         $data = json_decode($rawbody, true);
 
         if($rawbody !== '' && json_last_error() !== JSON_ERROR_NONE) {
-            ResponseHelper::error(400, 'Invalid JSON body');
+            ResponseHelper::error('Invalid JSON body', 400);
             return;
         }
 
@@ -55,7 +55,7 @@ class AuthController{
         $safeUser = [
             'email' => $user['email'],
             'username' => $user['username'],
-            'role' => $user['role']
+            'userType' => $user['userType']
         ];
 
         $_SESSION['user'] = $safeUser;

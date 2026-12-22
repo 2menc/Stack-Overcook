@@ -23,7 +23,7 @@ export const auth = Vue.reactive({
   },
 
   get isAdmin() {
-    return this.user?.role === 'A';
+    return this.user?.userType === 'A';
   }
 
 });
