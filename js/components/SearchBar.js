@@ -3,7 +3,7 @@ export const SearchBar = {
         keyword: { type: String, default: "" }
     },
 
-    emits: ["search", "open-categories"],
+    emits: ["update:keyword", "search", "open-categories"],
 
     template: `
         <form class="flex gap-2 mb-4" @submit.prevent="$emit('search', keyword)">
