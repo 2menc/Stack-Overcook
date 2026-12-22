@@ -1,5 +1,6 @@
 import { CardGrid } from "../components/CardGrid.js";
 import { Sidebar } from "../components/Sidebar.js";
+import { getRecipes } from "../data.js"
 
 export const Home = {
     components: { CardGrid, Sidebar },
@@ -16,14 +17,12 @@ export const Home = {
     methods: {
         filterByCategory(category) {
             console.log("Selected category:", category)
-            // TODO
         }
     },
 
     async mounted(){
         try {
-            //this.recipes = await getRecipes();
-            // TODO uncomment when implemented
+            this.recipes = await getRecipes();
         } catch(e) {
             console.error(e);
             this.error = "Cannot load recipes data";
@@ -37,12 +36,15 @@ export const Home = {
     <div class="flex items-stretch gap-6">
 
         <!-- Desktop sidebar -->
-        <aside class="hidden lg:block w-56 shrink-0 bg-brand-900 text-brand-100 rounded-card p-4">
+        <div class="sticky top-24 self-start h-fit hidden lg:block 
+            w-56 shrink-0 min-h-46
+            bg-brand-900 text-brand-100 rounded-card p-4">
+            
             <sidebar
                 :categories="categories"
                 @select-category="filterByCategory"
             />
-        </aside>
+        </div>
 
         <!-- Main content -->
         <section class="flex-1 min-w-0">
@@ -79,5 +81,5 @@ export const Home = {
         </section>
 
     </div>
-    `
+`
 }
