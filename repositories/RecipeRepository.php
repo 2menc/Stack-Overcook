@@ -47,7 +47,7 @@ class RecipeRepository {
             WHERE recipeId = ?",
             [$id]);
 
-        $recip['steps'] = $this->db->fetchAll(
+        $recipe['steps'] = $this->db->fetchAll(
             "SELECT number, description
             FROM Steps
             WHERE recipeId = ?
