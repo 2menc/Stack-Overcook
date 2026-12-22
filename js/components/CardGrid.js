@@ -23,7 +23,6 @@ export const CardGrid = {
             <skeleton-card
                 v-for="n in 9"
                 :key="n"
-                }"
             />
         </template>
 
