@@ -54,7 +54,7 @@ class RecipeRepository {
             ORDER BY number",
             [$id]);
 
-        $recip['tags'] = array_column($this->db->fetchAll(
+        $recipe['tags'] = array_column($this->db->fetchAll(
             "SELECT keyword
             FROM Identifications
             WHERE recipeId = ?",
