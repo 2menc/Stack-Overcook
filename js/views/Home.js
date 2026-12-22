@@ -1,14 +1,19 @@
 import { CardGrid } from "../components/CardGrid.js";
 import { Sidebar } from "../components/Sidebar.js";
+import { SearchBar } from "../components/SearchBar.js";
+import { CategorySheet } from "../components/CategorySheet.js";
 import { getCategories, getRecipes } from "../data.js"
 
 export const Home = {
-    components: { CardGrid, Sidebar },
+    components: { CardGrid, Sidebar, SearchBar, CategorySheet},
 
     data() {
         return {
             recipes: [],
             categories: [],
+            keyword: "",
+            selectedCategory: "",
+            sheetOpen: false,
             loading: true,
             error: null
         };
@@ -16,7 +21,15 @@ export const Home = {
 
     methods: {
         filterByCategory(category) {
-            console.log("Selected category:", category)
+            this.selectedCategory = category;
+            console.log("Selected category:", category);
+        },
+        searchRecipes(kw) {
+            console.log("Search keyword:", kw);
+        },
+        resetFilters() {
+            this.selectedCategory = "";
+            this.keyword = "";
         }
     },
 
@@ -43,6 +56,7 @@ export const Home = {
 
             <sidebar
                 :categories="categories"
+                :selected-category="selectedCategory"
                 @select-category="filterByCategory"
             />
         </div>
@@ -54,14 +68,11 @@ export const Home = {
                 Ricette rilevanti
             </h2>
 
-            <!-- Mobile category button -->
-            <button
-                type="button"
-                class="lg:hidden mb-4 px-4 py-2 rounded-full
-                       bg-brand-100 text-brand-900 font-semibold"
-            >
-                Categorie
-            </button>
+            <search-bar
+                v-model:keyword="keyword"
+                @search="searchRecipes"
+                @open-categories="sheetOpen = true"
+            />
 
             <!-- Recipes -->
             <p v-if="error" class="error">
@@ -80,6 +91,16 @@ export const Home = {
             />
 
         </section>
+
+        <category-sheet
+            :open="sheetOpen"
+            :categories="categories"
+            :selected-category="selectedCategory"
+            :results-count="recipes.length"
+            @close="sheetOpen = false"
+            @select-category="filterByCategory"
+            @reset="resetFilters"
+        />
 
     </div>
 `
