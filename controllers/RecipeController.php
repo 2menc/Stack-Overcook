@@ -17,13 +17,15 @@ class RecipeController {
      */
     public function index(): void {
         $limit = isset($_GET['limit']) ? $_GET['limit'] : null;
+        $cat = isset($_GET['cat']) && is_string($_GET['cat']) ? trim($_GET['cat']) : '';
+        $kw  = isset($_GET['kw'])  && is_string($_GET['kw'])  ? trim($_GET['kw'])  : '';
 
         if ($limit !== null && (!ctype_digit($limit) || $limit < 1)) {
             ResponseHelper::error('Limite non valido', 400);
             return;
         }
 
-        ResponseHelper::json($this->repository->getAll($limit));
+        ResponseHelper::json($this->repository->getAll($limit, $cat, $kw));
     }
 
     /**

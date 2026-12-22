@@ -12,15 +12,37 @@ class RecipeRepository {
     /**
      * gets @param $limit recipes
      */
-    public function getAll(?int $limit = null): array {
+    public function getAll(?int $limit = null, ?string $cat = null, ?string $kw = null): array {
         $preparedStatement =
             "SELECT R.recipeId, R.name, R.image, R.categoryName, U.username
             FROM Recipes R
-            JOIN Users U ON R.authorEmail = U.email
-            ORDER BY R.name";
+            JOIN Users U ON R.authorEmail = U.email";
 
+        $conditions = [];
         $params = [];
-        if($limit !== null) {
+
+        if ($cat !== null && $cat !== '') {
+            $conditions[] = 'R.categoryName = ?';
+            $params[] = $cat;
+        }
+
+        if ($kw !== null && $kw !== '') {
+            $conditions[] = 'EXISTS (
+                SELECT 1
+                FROM Identifications ID
+                WHERE ID.recipeId = R.recipeId
+                  AND ID.keyword = ?
+            )';
+            $params[] = $kw;
+        }
+
+        if ($conditions) {
+            $preparedStatement .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+
+        $preparedStatement .= ' ORDER BY R.name';
+
+        if ($limit !== null) {
             $preparedStatement .= ' LIMIT ?';
             $params[] = $limit;
         }

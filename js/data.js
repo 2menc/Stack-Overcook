@@ -50,8 +50,16 @@ export function adaptRecipeDetails(r) {
 /**
  * Retrieves all recipes, optionally limiting the number of results.
  */
-export async function getRecipes(n = null) {
-    const path = n !== null ? 'recipes?limit=' + n : 'recipes';
+export async function getRecipes({ limit = null, cat = "", kw = "" } = {}) {
+    const params = new URLSearchParams();
+
+    if (limit !== null) params.set("limit", limit);
+    if (cat) params.set("cat", cat);
+    if (kw) params.set("kw", kw);
+
+    const query = params.toString();
+    const path = query ? `recipes?${query}` : "recipes";
+
     return (await apiRequest(path)).map(adaptRecipe);
 }
 

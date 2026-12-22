@@ -20,17 +20,35 @@ export const Home = {
     },
 
     methods: {
-        filterByCategory(category) {
+        async filterByCategory(category) {
             this.selectedCategory = category;
+            await this.queryRecipes();
             console.log("Selected category:", category);
         },
-        searchRecipes(kw) {
+        async searchRecipes(kw) {
+            await this.queryRecipes();
             console.log("Search keyword:", kw);
         },
-        resetFilters() {
+        async resetFilters() {
             this.selectedCategory = "";
             this.keyword = "";
-        }
+            await this.queryRecipes();
+        },
+        async queryRecipes() {
+            this.loading = true;
+            this.error = null;
+            try {
+                this.recipes = await getRecipes({
+                    cat: this.selectedCategory,
+                    kw: this.keyword.trim()
+                });
+            } catch (e) {
+                console.error(e);
+                this.error = "Cannot load recipes data";
+            } finally {
+                this.loading = false;
+            }
+      }
     },
 
     async mounted(){
