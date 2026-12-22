@@ -21,7 +21,7 @@ export const Sidebar = {
 
                 @click="$emit('select-category', category.categoryName)"
                 class="block w-full rounded-btn p-3 text-left
-                       hover:bg-brand-100"
+                       hover:bg-brand-100 hover:text-brand-900"
                 :class="selectedCategory === category.categoryName ? 'bg-brand-100 text-brand-900 font-semibold' : ''"
             >
                 {{ category.categoryName }}
