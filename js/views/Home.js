@@ -1,5 +1,6 @@
 import { CardGrid } from "../components/CardGrid.js";
 import { Sidebar } from "../components/Sidebar.js";
+import { getRecipes } from "../data.js"
 
 export const Home = {
     components: { CardGrid, Sidebar },
@@ -22,8 +23,7 @@ export const Home = {
 
     async mounted(){
         try {
-            //this.recipes = await getRecipes();
-            // TODO uncomment when implemented
+            this.recipes = await getRecipes();
         } catch(e) {
             console.error(e);
             this.error = "Cannot load recipes data";
@@ -79,5 +79,5 @@ export const Home = {
         </section>
 
     </div>
-    `
+`
 }
