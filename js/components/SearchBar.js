@@ -25,7 +25,7 @@ export const SearchBar = {
 
             <button
                 type="submit"
-                class="hidden lg:block rounded-btn px-4 py-2 bg-brand-900 text-brand-100 font-semibold"
+                class="rounded-btn px-4 py-2 bg-brand-900 text-brand-100 font-semibold"
             >
                 Cerca
             </button>
