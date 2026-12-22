@@ -32,7 +32,8 @@ export const Home = {
         }
     },
 
-template: `
+    template: 
+    `
     <div class="flex items-stretch gap-6">
 
         <!-- Desktop sidebar -->
