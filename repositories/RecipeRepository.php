@@ -39,7 +39,7 @@ class RecipeRepository {
             WHERE R.recipeId = ?",
             [$id]);
 
-        if(recipe === null) return null;
+        if($recipe === null) return null;
 
         $recipe['ingredients'] = $this->db->fetchAll(
             "SELECT name, quantity, unit
