@@ -7,12 +7,12 @@ session_start();
 require_once __DIR__ . '/../utils/ResponseHelper.php';
 require_once __DIR__ . '/../repositories/RecipeRepository.php';
 require_once __DIR__ . '/../controllers/RecipeController.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/../repositories/UserRepository.php';
 /*
 require_once __DIR__ . '/../repositories/CategoryRepository.php';
 require_once __DIR__ . '/../controllers/CategoryController.php';
-require_once __DIR__ . '/../repositories/UserRepository.php';
 require_once __DIR__ . '/../controllers/UserController.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../repositories/KeywordRepository.php';
 require_once __DIR__ . '/../controllers/KeywordController.php';
 */
